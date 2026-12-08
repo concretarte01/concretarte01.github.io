@@ -307,6 +307,7 @@ document.querySelectorAll('.rnav button').forEach(b=>b.addEventListener('click',
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*rail.clientWidth*.8,behavior:'smooth'})}});
 
 const svc=[
+ ['Expedientes técnicos','Memoria descriptiva, especificaciones técnicas, planos, memorias de cálculo, metrados, presupuesto y cronograma, para revisión y firma de los ingenieros responsables.'],
  ['Metrados','Por partidas, a partir de tus planos, con su planilla de sustento.'],
  ['Presupuestos en S10','Análisis de precios unitarios, gastos generales y fórmula polinómica.'],
  ['Valorizaciones','De avance de obra, con su sustento de metrados.'],
@@ -315,7 +316,8 @@ const svc=[
  ['Modelamiento en SAP2000','Vigas, puentes y otras estructuras.'],
  ['Memoria de cálculo','Redactada a partir del modelo, para revisión y firma del ingeniero responsable.'],
  ['Planos en AutoCAD','Dibujo de planos a partir de croquis, levantamientos o modelos.'],
- ['Automatización en Excel y Python','Hojas y macros que ahorran horas de trabajo repetido.']];
+ ['Automatización en Excel y Python','Hojas y macros que ahorran horas de trabajo repetido.'],
+ ['Otros servicios','Cuéntanos qué necesitas y te cotizamos según el trabajo.']];
 document.getElementById('svc').innerHTML=svc.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p><a href="${msg('Hola ConcretArte, quiero cotizar: '+t+'.')}" target="_blank" rel="noopener">Cotizar →</a></div>`).join('');
 
 const chips=document.querySelectorAll('.chip'),works=document.querySelectorAll('.work');
