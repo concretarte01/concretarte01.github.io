@@ -50,7 +50,13 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1}
 .top .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:760px){.nav{display:none}}
+@media(max-width:760px){
+  html{scroll-padding-top:104px}
+  .top .wrap{flex-wrap:wrap;row-gap:0;min-height:58px}
+  .nav{order:3;width:100%;gap:20px;overflow-x:auto;padding:0 0 10px;font-size:14.5px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap}
+}
 @media(max-width:380px){.top .btn span{display:none}}
 </style>
 <header class="top">
@@ -126,6 +132,14 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}
 .work h3{font-size:19px;font-weight:700;margin-bottom:6px}
 .work p{margin:0;color:var(--mut);font-size:15px}
 .work[hidden]{display:none}
+.work .tx{display:flex;flex-direction:column;flex:1}
+.work .tx p{flex:1}
+.wdl{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.wdl svg{width:18px;height:18px}
+.wdl.free{background:#12803f}
+.wdl.free:hover{background:#0e6a34}
+.wdl.pay{background:var(--or)}
+.wdl.pay:hover{background:#d96a10}
 </style>
 <section class="band" id="trabajos">
   <div class="wrap">
@@ -166,8 +180,24 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}
         <div class="tx"><span class="tag">AutoCAD</span><h3>Vivienda de dos pisos</h3><p>Planta baja, planta alta y elevación principal con ejes y cotas.</p></div>
       </article>
       <article class="work" data-c="Excel">
-        <button data-imgs="excel-sismo" aria-label="Ver imagen: generador Excel a ETABS"><img src="img/excel-sismo.webp" alt="Hoja de parámetros sísmicos E.030-2026 del generador Excel a ETABS" loading="lazy" style="object-position:left top"></button>
-        <div class="tx"><span class="tag">Excel · herramienta propia</span><h3>Generador Excel → ETABS</h3><p>Parámetros sísmicos con el texto literal de la E.030-2026; las macros arman el modelo en ETABS.</p></div>
+        <button data-imgs="excel-sismo" aria-label="Ver imagen: generador Excel a ETABS"><img src="img/excel-sismo.webp" alt="Hoja de parámetros sísmicos E.030-2026 del generador Excel a ETABS" loading="lazy" style="object-position:left top"><span class="badge pay">Cotiza</span></button>
+        <div class="tx"><span class="tag">Excel · herramienta propia</span><h3>Generador Excel → ETABS</h3><p>Parámetros sísmicos con el texto literal de la E.030-2026; las macros arman el modelo en ETABS.</p><a class="wdl pay js-wq" data-q="Generador Excel → ETABS" href="https://wa.me/51929532856" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Cotizar por WhatsApp</a></div>
+      </article>
+      <article class="work" data-c="Excel">
+        <button data-imgs="plantilla-losa-p1" aria-label="Ver imagen: plantilla de losa aligerada"><img src="img/plantilla-losa.webp" alt="Plantilla de Excel para diseño de losa aligerada en una dirección" loading="lazy" style="object-position:left top"><span class="badge free">Gratis</span></button>
+        <div class="tx"><span class="tag">Excel · plantilla</span><h3>Losa aligerada en una dirección</h3><p>Espesor, metrado, momentos por coeficientes, acero, cortante y detalle de bastones (E.060).</p><a class="wdl free" href="plantillas/ConcretArte_Losa_Aligerada.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar gratis</a></div>
+      </article>
+      <article class="work" data-c="Excel">
+        <button data-imgs="plantilla-predim-p1" aria-label="Ver imagen: plantilla de predimensionamiento"><img src="img/plantilla-predim.webp" alt="Plantilla de Excel para predimensionamiento de elementos estructurales" loading="lazy" style="object-position:left top"><span class="badge free">Gratis</span></button>
+        <div class="tx"><span class="tag">Excel · plantilla</span><h3>Predimensionamiento</h3><p>Losas, vigas, columnas, placas y zapatas, con su resumen de dimensiones (E.060 y E.030-2026).</p><a class="wdl free" href="plantillas/ConcretArte_Predimensionamiento.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar gratis</a></div>
+      </article>
+      <article class="work" data-c="Excel">
+        <button data-imgs="plantilla-metrado-p1" aria-label="Ver imagen: plantilla de metrado de cargas"><img src="img/plantilla-metrado.webp" alt="Plantilla de Excel para metrado de cargas y peso sísmico" loading="lazy" style="object-position:left top"><span class="badge free">Gratis</span></button>
+        <div class="tx"><span class="tag">Excel · plantilla</span><h3>Metrado de cargas y peso sísmico</h3><p>Peso por nivel con las masas para ETABS y cargas en columnas por área tributaria (E.020).</p><a class="wdl free" href="plantillas/ConcretArte_Metrado_de_Cargas.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar gratis</a></div>
+      </article>
+      <article class="work" data-c="Excel">
+        <button data-imgs="plantilla-zapata-p1" aria-label="Ver imagen: plantilla de zapata aislada"><img src="img/plantilla-zapata.webp" alt="Plantilla de Excel para diseño de zapata aislada" loading="lazy" style="object-position:left top"><span class="badge free">Gratis</span></button>
+        <div class="tx"><span class="tag">Excel · plantilla</span><h3>Zapata aislada</h3><p>Presiones con sismo, punzonamiento, cortante, flexión, anclaje y aplastamiento (E.060).</p><a class="wdl free" href="plantillas/ConcretArte_Zapata_Aislada.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar gratis</a></div>
       </article>
       <article class="work" data-c="ETABS">
         <button class="contain" data-imgs="modelo-3d" aria-label="Ver imagen: edificio de 4 pisos con sótanos"><img src="img/modelo-3d.webp" alt="Edificio de 4 pisos con sótanos modelado en ETABS" loading="lazy"></button>
@@ -380,6 +410,8 @@ document.getElementById('tpls').innerHTML=tpls.map(p=>{
  return `<article class="tpl" data-t="${p.t}">${pv}<div class="tx"><h3>${p.h}</h3><p>${p.d}</p><div class="norms">${p.n.map(x=>`<span>${x}</span>`).join('')}</div>${p.s?`<span class="state">${p.s}</span>`:''}${act}</div></article>`}).join('');
 const tchips=document.querySelectorAll('.tchip'),tcards=document.querySelectorAll('.tpl');
 tchips.forEach(c=>c.addEventListener('click',()=>{tchips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.t;tcards.forEach(w=>w.hidden=!(f==='todas'||w.dataset.t===f))}));
+
+document.querySelectorAll('.js-wq').forEach(a=>a.href=msg('Hola ConcretArte, me interesa: '+a.dataset.q+'.'));
 
 const chips=document.querySelectorAll('.chip:not(.tchip)'),works=document.querySelectorAll('.work');
 chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;works.forEach(w=>w.hidden=!(f==='todos'||w.dataset.c===f))}));
