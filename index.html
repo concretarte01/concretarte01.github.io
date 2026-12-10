@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConcretArte portafolio</title>
-<meta name="description" content="Metrados, presupuestos en S10, valorizaciones, cronogramas en MS Project, planos en AutoCAD y modelamiento en ETABS y SAP2000. Mira nuestros trabajos y cotiza por WhatsApp.">
+<meta name="description" content="Metrados, presupuestos en S10, valorizaciones, cronogramas en MS Project, planos en AutoCAD y modelamiento en ETABS y SAP2000. Plantillas de Excel gratis y de pago. Mira nuestros trabajos y cotiza por WhatsApp.">
 <meta property="og:title" content="ConcretArte · Apoyo técnico para proyectos de construcción">
 <meta property="og:description" content="Mira nuestros trabajos en ETABS, SAP2000, S10, MS Project, AutoCAD y Excel. Cotiza por WhatsApp.">
 <link rel="icon" href="img/favicon.png">
@@ -57,7 +57,7 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}
   <div class="wrap">
     <a class="brand" href="#inicio"><img src="img/logo.png" alt="">ConcretArte</a>
     <nav class="nav" aria-label="Secciones">
-      <a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#cotizar">Cómo cotizar</a>
+      <a href="#trabajos">Trabajos</a><a href="#plantillas">Plantillas</a><a href="#servicios">Servicios</a><a href="#cotizar">Cómo cotizar</a>
     </nav>
     <a class="btn wa js-wa" href="https://wa.me/51929532856" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span>Cotizar</span></a>
   </div>
@@ -178,6 +178,47 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:800}
         <div class="tx"><span class="tag">MS Project</span><h3>Curva S y flujo de caja</h3><p>Costo acumulado semana a semana, comprobado a mano.</p></div>
       </article>
     </div>
+  </div>
+</section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tpl[hidden]{display:none}
+.tpl .pv{position:relative;background:#fff;aspect-ratio:760/470;overflow:hidden;border-bottom:1px solid var(--line)}
+.tpl .pv img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.tpl .pv.blank{background:var(--navy);display:grid;place-items:center;color:#fff}
+.tpl .pv.blank svg{width:64px;height:64px;color:var(--or)}
+.badge{position:absolute;right:10px;bottom:10px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;color:#fff;box-shadow:0 2px 8px #0003}
+.badge.free{background:#12803f}
+.badge.pay{background:var(--or)}
+.tpl .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tpl h3{font-size:19px;font-weight:700}
+.tpl p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.norms{display:flex;flex-wrap:wrap;gap:6px}
+.norms span{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mut)}
+.dl{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.dl:hover{background:var(--navy2)}
+.dl.pay{background:var(--or)}
+.dl.pay:hover{background:#d96a10}
+.dl svg{width:18px;height:18px}
+.state{font-size:13.5px;font-weight:700;color:var(--or-ink)}
+</style>
+<section class="band" id="plantillas" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Plantillas</h2>
+        <p>Hojas de cálculo en Excel hechas por nuestro equipo con la norma peruana vigente y comprobadas a mano. Llenas las celdas amarillas y lo demás se calcula solo.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar plantillas">
+        <button class="chip tchip" aria-pressed="true" data-t="todas">Todas</button>
+        <button class="chip tchip" aria-pressed="false" data-t="gratis">Gratis</button>
+        <button class="chip tchip" aria-pressed="false" data-t="pago">De pago</button>
+      </div>
+    </div>
+    <div class="tgrid" id="tpls"></div>
+    <p class="note">Plantillas de apoyo: el ingeniero responsable de cada proyecto verifica los datos, los resultados y la norma vigente.</p>
   </div>
 </section>
 
@@ -320,7 +361,27 @@ const svc=[
  ['Otros servicios','Cuéntanos qué necesitas y te cotizamos según el trabajo.']];
 document.getElementById('svc').innerHTML=svc.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p><a href="${msg('Hola ConcretArte, quiero cotizar: '+t+'.')}" target="_blank" rel="noopener">Cotizar →</a></div>`).join('');
 
-const chips=document.querySelectorAll('.chip'),works=document.querySelectorAll('.work');
+const ico={dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>',
+ sheet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"/></svg>'};
+const tpls=[
+ {t:'gratis',img:'plantilla-losa',file:'ConcretArte_Losa_Aligerada.xlsx',h:'Losa aligerada en una dirección',d:'Espesor, metrado, momentos por coeficientes, acero por flexión, cortante, temperatura y detalle de bastones.',n:['E.060','E.020']},
+ {t:'gratis',img:'plantilla-predim',file:'ConcretArte_Predimensionamiento.xlsx',h:'Predimensionamiento',d:'Losas, vigas, columnas, placas y zapatas, con un resumen de dimensiones y sus verificaciones.',n:['E.060','E.020','E.030-2026']},
+ {t:'gratis',img:'plantilla-metrado',file:'ConcretArte_Metrado_de_Cargas.xlsx',h:'Metrado de cargas y peso sísmico',d:'Peso por nivel con las masas para ETABS y cargas en columnas por área tributaria.',n:['E.020','E.030-2026']},
+ {t:'gratis',img:'plantilla-zapata',file:'ConcretArte_Zapata_Aislada.xlsx',h:'Zapata aislada',d:'Presiones con momentos y sismo, punzonamiento, cortante, flexión, anclaje y aplastamiento.',n:['E.060','E.030-2026']},
+ {t:'pago',img:'excel-sismo',h:'Generador Excel → ETABS',d:'Llenas los datos del edificio y las macros arman el modelo en ETABS: ejes, materiales, secciones, elementos y cargas.',n:['Excel con macros','ETABS'],s:'Próximamente',btn:'Avísame cuando salga'},
+ {t:'pago',img:null,h:'Plantilla a medida',d:'¿Necesitas una hoja para tu caso? Cuéntanos qué debe calcular y te cotizamos.',n:['A pedido'],s:'Precio según el alcance',btn:'Cotizar por WhatsApp'}];
+document.getElementById('tpls').innerHTML=tpls.map(p=>{
+ const free=p.t==='gratis';
+ const pv=p.img?`<div class="pv"><img src="img/${p.img}.webp" alt="Vista de la plantilla: ${p.h}" loading="lazy"><span class="badge ${free?'free':'pay'}">${free?'Gratis':'De pago'}</span></div>`
+   :`<div class="pv blank">${ico.sheet}<span class="badge pay">De pago</span></div>`;
+ const act=free?`<a class="dl" href="plantillas/${p.file}" download>${ico.dl}Descargar Excel</a>`
+   :`<a class="dl pay" href="${msg('Hola ConcretArte, me interesa: '+p.h+'.')}" target="_blank" rel="noopener">${ico.wa}${p.btn}</a>`;
+ return `<article class="tpl" data-t="${p.t}">${pv}<div class="tx"><h3>${p.h}</h3><p>${p.d}</p><div class="norms">${p.n.map(x=>`<span>${x}</span>`).join('')}</div>${p.s?`<span class="state">${p.s}</span>`:''}${act}</div></article>`}).join('');
+const tchips=document.querySelectorAll('.tchip'),tcards=document.querySelectorAll('.tpl');
+tchips.forEach(c=>c.addEventListener('click',()=>{tchips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.t;tcards.forEach(w=>w.hidden=!(f==='todas'||w.dataset.t===f))}));
+
+const chips=document.querySelectorAll('.chip:not(.tchip)'),works=document.querySelectorAll('.work');
 chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;works.forEach(w=>w.hidden=!(f==='todos'||w.dataset.c===f))}));
 
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap'),lp=document.getElementById('lbp'),ln=document.getElementById('lbn');
